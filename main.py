@@ -12,14 +12,14 @@ def jm(b,s,i,p):
    m=sq(r+dr,f+df);t=sq(r3,f3)
    if b[m]*s<0 and not b[t]:
     q=b[:];q[m]=0;q[i]=0;q[t]=b[i]
-    if abs(b[i])==1 and r3==(8 if s>0 else 1):o.append(p+[t])
+    if abs(b[i])==1 and r3==(8 if s>0 else 1):o.append(p+(t,))
     else:
-     x=jm(q,s,t,p+[t]);o+=x if x else [p+[t]]
+     x=jm(q,s,t,p+(t,));o+=x if x else [p+(t,)]
  return o
 def cap(b,s):
  o=[]
  for i,p in enumerate(b):
-  if p*s>0:o+=jm(b,s,i,[i])
+  if p*s>0:o+=jm(b,s,i,(i,))
  return o
 def mv(b,s):
  c=cap(b,s)
