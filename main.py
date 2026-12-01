@@ -1,5 +1,5 @@
 import os,sys,json,urllib.request as u
-N=0;BUD=12000;TT={}
+N=0;BUD=8000;TT={}
 def nm(i):
  r=i//4;f=2*(i%4)+(r&1);return chr(97+f)+str(r+1)
 def nb(i,dr,df):
@@ -54,7 +54,7 @@ def sr(b,s,d,a,be,p,q):
  ms=gen(b,s)
  if not ms:return -10000+p
  if d<=0:
-  if q>6 or not any(len(m[0])>1 for m in ms):return ev(b,s)
+  if q>2 or not any(len(m[0])>1 for m in ms):return ev(b,s)
   ms=[m for m in ms if len(m[0])>1]
  else:ms.sort(key=lambda m:(-len(m[1]),m[0][-1]>=28 or m[0][-1]<4))
  k=(tuple(b),s,d)
@@ -75,16 +75,17 @@ def ch(pos):
  ps=pos.split();b=list(ps[0]);s=ps[1];ms=gen(b,s)
  if len(ms)==1:return ''.join(nm(i) for i in ms[0][0])
  if len(TT)>150000:TT.clear()
- global N;N=0;best=ms[0];bv=-10**9
+ global N;best=ms[0]
  for D in (2,4,6,8,10):
+  N=0;sc=[]
   try:
    for mv in ms:
     m,c=mv;y=b[:]
     for j in c:y[j]='.'
     y[m[-1]]=y[m[0]];y[m[0]]='.'
     if (y[m[-1]]=='b' and m[-1]>=28) or (y[m[-1]]=='w' and m[-1]<4):y[m[-1]]=y[m[-1]].upper()
-    x=-sr(y,'w' if s=='b' else 'b',D-1,-10**9,10**9,1,0)
-    if x>bv:bv=x;best=mv
+    sc.append((-sr(y,'w' if s=='b' else 'b',D-1,-10**9,10**9,1,0),mv))
+   sc.sort(key=lambda t:-t[0]);ms=[v for _,v in sc];best=ms[0]
   except A:break
  return ''.join(nm(i) for i in best[0])
 U=os.environ.get('MAKEFUN_ENV_URL','')
